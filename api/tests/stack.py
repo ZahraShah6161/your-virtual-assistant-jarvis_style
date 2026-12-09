@@ -10,9 +10,11 @@ from pathlib import Path
 from typing import cast
 from uuid import uuid4
 
-import pytest
-
 REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+class StackError(RuntimeError):
+    """The local Supabase stack could not be used."""
 
 
 @dataclass(frozen=True)
@@ -70,7 +72,7 @@ def load_stack() -> Stack:
         detail = (
             result.stderr.strip() or result.stdout.strip() or "supabase status failed"
         )
-        pytest.fail(
+        raise StackError(
             "Local Supabase is not running. From the repo root run `supabase start`. "
             f"({detail})"
         )
@@ -91,7 +93,7 @@ def load_stack() -> Stack:
         ("SERVICE_ROLE_KEY", "SECRET_KEY", "SUPABASE_SERVICE_ROLE_KEY"),
     )
     if api_url is None or anon_key is None or service_role_key is None:
-        pytest.fail(
+        raise StackError(
             "supabase status did not include the API URL, anon key, "
             "and service role key. "
             f"Names present: {', '.join(sorted(values))}."
@@ -161,7 +163,7 @@ def create_user(stack: Stack, display_name: str) -> SignedInUser:
     nested = _record(created_record.get("user"))
     user_id = _string(created_record, "id") or _string(nested, "id")
     if status not in {200, 201} or user_id is None:
-        pytest.fail(f"Could not create {email}: HTTP {status}")
+        raise StackError(f"Could not create {email}: HTTP {status}")
 
     token_status, token_body = _request(
         "POST",
@@ -175,7 +177,7 @@ def create_user(stack: Stack, display_name: str) -> SignedInUser:
     access_token = _string(_record(token_body), "access_token")
     if token_status != 200 or access_token is None:
         delete_user(stack, user_id)
-        pytest.fail(f"Could not sign in {email}: HTTP {token_status}")
+        raise StackError(f"Could not sign in {email}: HTTP {token_status}")
 
     return SignedInUser(
         id=user_id,

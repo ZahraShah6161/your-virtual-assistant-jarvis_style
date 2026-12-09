@@ -30,7 +30,7 @@ body {
 }
 
 .shell {
-  width: min(40rem, calc(100% - 2rem));
+  width: min(46rem, calc(100% - 2rem));
   margin: 0 auto;
   padding: 4.5rem 0 3rem;
 }
@@ -137,9 +137,85 @@ button:hover {
 
 button:focus-visible,
 a:focus-visible,
-input:focus-visible {
+input:focus-visible,
+textarea:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.talk {
+  min-height: 3.25rem;
+  min-width: 12rem;
+  font-weight: 600;
+  touch-action: none;
+  user-select: none;
+}
+
+.talk[aria-pressed="true"] {
+  background: rgba(143, 212, 168, 0.22);
+  border-color: var(--ok);
+}
+
+.waveform {
+  display: block;
+  width: 100%;
+  height: 6rem;
+  margin-top: 1rem;
+  background: #0b0f13;
+  border: 1px solid var(--line);
+}
+
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bubble {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+}
+
+.bubble p {
+  margin: 0.2rem 0 0;
+}
+
+.bubble-user {
+  border-left: 3px solid var(--focus);
+}
+
+.bubble-assistant {
+  border-left: 3px solid var(--ok);
+}
+
+.who {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.composer {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+  margin-top: 1rem;
+}
+
+.composer .field {
+  flex: 1;
+  margin: 0;
 }
 
 a {
@@ -199,6 +275,11 @@ input {
 @media (max-width: 40rem) {
   .shell {
     padding-top: 2.5rem;
+  }
+
+  .composer {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   h1 {

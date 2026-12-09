@@ -69,5 +69,5 @@ export default async function HomePage() {
   const { data, error } = await supabase.from("profiles").select("id, display_name");
   const profiles = error ? null : readProfiles(data);
 
-  return <Workspace account={account} profiles={profiles} />;
+  return <Workspace account={account} profiles={profiles} accessToken={accessToken} />;
 }

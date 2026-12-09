@@ -11,6 +11,6 @@ export default defineConfig({
     env: {
       NEXT_PUBLIC_API_URL: "http://localhost:8000",
     },
-    include: ["components/**/*.test.tsx"],
+    include: ["components/**/*.test.ts", "components/**/*.test.tsx"],
   },
 });
