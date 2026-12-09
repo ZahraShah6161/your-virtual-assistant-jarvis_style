@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { apiBaseUrl } from "../lib/api";
 
 type Connection = "checking" | "connected" | "disconnected";
 
@@ -8,14 +9,6 @@ type Health = {
   status: string;
   version: string;
 };
-
-function apiBaseUrl(): string {
-  const configured = process.env.NEXT_PUBLIC_API_URL;
-  if (configured && configured.length > 0) {
-    return configured.replace(/\/$/, "");
-  }
-  return "http://localhost:8000";
-}
 
 function readHealth(value: unknown): Health | null {
   if (typeof value !== "object" || value === null) {

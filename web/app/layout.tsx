@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Assistant",
-  description: "Live connection status for the local Assistant API.",
+  description: "Sign in to Assistant and check the local API.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

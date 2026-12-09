@@ -1,6 +1,18 @@
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
-import HomePage from "../app/page";
+import { Workspace } from "./workspace";
+
+const account = {
+  id: "11111111-1111-1111-1111-111111111111",
+  email: "a@example.com",
+};
+
+const profiles = [
+  {
+    id: "11111111-1111-1111-1111-111111111111",
+    displayName: "User A",
+  },
+];
 
 afterEach(() => {
   cleanup();
@@ -16,9 +28,11 @@ test("shows the API as connected when health returns ok", async () => {
   });
   vi.stubGlobal("fetch", fetchMock as unknown as typeof fetch);
 
-  render(<HomePage />);
+  render(<Workspace account={account} profiles={profiles} />);
 
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Assistant");
+  expect(screen.getByTestId("account-email").textContent).toBe("a@example.com");
+  expect(screen.getByText("User A")).toBeTruthy();
 
   await waitFor(() => {
     expect(screen.getByRole("status").textContent).toContain("Connected. API version 0.1.0.");

@@ -135,9 +135,59 @@ button:hover {
   background: rgba(159, 212, 255, 0.12);
 }
 
-button:focus-visible {
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
+}
+
+a {
+  color: var(--focus);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 1rem 0;
+  color: var(--muted);
+}
+
+input {
+  padding: 0.55rem 0.75rem;
+  color: var(--text);
+  font: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.note {
+  margin: 1rem 0 0;
+  color: var(--muted);
+}
+
+.error {
+  margin: 1rem 0 0;
+  color: var(--bad);
+}
+
+.actions {
+  margin: 1.25rem 0 0;
+}
+
+.profile-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 0.75rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
