@@ -25,13 +25,14 @@ from app.tts import synthesize
 logger = logging.getLogger(__name__)
 
 DEFAULT_GROQ_BASE_URL = "https://api.groq.com/openai/v1"
-DEFAULT_CHAT_MODEL = "llama-3.3-70b-versatile"
+DEFAULT_CHAT_MODEL = "openai/gpt-oss-120b"
 TRANSCRIBE_MODEL = "whisper-large-v3-turbo"
 MAX_AUDIO_BYTES = 25 * 1024 * 1024
 SYSTEM_PROMPT = (
-    "You are Assistant, a voice assistant for professionals. "
-    "Reply in one or two short spoken sentences. "
-    "Do not use markdown, lists, or emoji."
+    "You are Assistant. Today you can only hold a voice or text conversation. "
+    "Calendar, email, memory, and search are coming and are not available yet. "
+    "Say so if you are asked for them. "
+    "Reply in one or two short spoken sentences, without markdown."
 )
 _TIMEOUT = httpx2.Timeout(120.0)
 

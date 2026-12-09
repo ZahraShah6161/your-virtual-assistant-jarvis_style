@@ -23,7 +23,10 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 TRANSCRIPT = "What can you help me with today?"
-REPLY = "I can help with your calendar, notes, and short questions."
+REPLY = (
+    "I can talk with you by voice or text. "
+    "Calendar, email, memory, and search are coming."
+)
 
 
 class GroqStubHandler(BaseHTTPRequestHandler):

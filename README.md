@@ -52,7 +52,7 @@ Health check: http://127.0.0.1:8000/health
 
 Set `SUPABASE_JWT_SECRET` only when `supabase status` prints a JWT secret and the access tokens use that shared secret. Tokens signed with the project's asymmetric key are checked against the JWKS at `SUPABASE_URL`.
 
-Transcription uses Groq Whisper (`whisper-large-v3-turbo`). Chat uses Groq (`llama-3.3-70b-versatile`) and streams the reply as server-sent events. To point chat at another OpenAI-compatible server, such as Ollama, set `CHAT_BASE_URL` and `CHAT_MODEL`. Transcription stays on `GROQ_BASE_URL` (default `https://api.groq.com/openai/v1`). Ollama ignores the key; set `GROQ_API_KEY` to any non-empty value when chat is the only caller.
+Transcription uses Groq Whisper (`whisper-large-v3-turbo`). Chat uses Groq (`openai/gpt-oss-120b`) and streams the reply as server-sent events. To point chat at another OpenAI-compatible server, such as Ollama, set `CHAT_BASE_URL` and `CHAT_MODEL`. Transcription stays on `GROQ_BASE_URL` (default `https://api.groq.com/openai/v1`). Ollama ignores the key; set `GROQ_API_KEY` to any non-empty value when chat is the only caller.
 
 `scripts/groq_stub.py` is a local stand-in for those two HTTP calls. It returns a fixed transcript and a fixed reply. It does not transcribe audio or write an answer. Use it only to click through the workspace without a Groq key. Speech is still Kokoro.
 

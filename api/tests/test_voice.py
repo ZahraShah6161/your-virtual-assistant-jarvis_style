@@ -231,14 +231,15 @@ def test_chat_streams_groq_deltas(
     assert 'data: {"delta": " there"}' in text
     assert text.strip().endswith("data: [DONE]")
     payload = json.loads(seen[0].content)
-    assert payload["model"] == "llama-3.3-70b-versatile"
+    assert payload["model"] == "openai/gpt-oss-120b"
     assert payload["stream"] is True
     assert payload["messages"][0] == {
         "role": "system",
         "content": (
-            "You are Assistant, a voice assistant for professionals. "
-            "Reply in one or two short spoken sentences. "
-            "Do not use markdown, lists, or emoji."
+            "You are Assistant. Today you can only hold a voice or text conversation. "
+            "Calendar, email, memory, and search are coming and are not available yet. "
+            "Say so if you are asked for them. "
+            "Reply in one or two short spoken sentences, without markdown."
         ),
     }
     assert payload["messages"][1:] == messages
