@@ -1,8 +1,11 @@
 import os
+from typing import Annotated
 
-from fastapi import FastAPI
+from fastapi import APIRouter, Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+
+from app.auth import AuthUser, current_user
 
 VERSION = "0.1.0"
 
@@ -10,6 +13,11 @@ VERSION = "0.1.0"
 class HealthResponse(BaseModel):
     status: str
     version: str
+
+
+class MeResponse(BaseModel):
+    id: str
+    email: str
 
 
 def cors_origins() -> list[str]:
@@ -25,7 +33,19 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Every route on this router requires a Supabase user access token.
+# /health stays on the app itself so it can be checked without one.
+protected = APIRouter(dependencies=[Depends(current_user)])
+
 
 @app.get("/health")
 def health() -> HealthResponse:
     return HealthResponse(status="ok", version=VERSION)
+
+
+@protected.get("/me")
+def me(user: Annotated[AuthUser, Depends(current_user)]) -> MeResponse:
+    return MeResponse(id=user.id, email=user.email)
+
+
+app.include_router(protected)
