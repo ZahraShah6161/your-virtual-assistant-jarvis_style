@@ -28,7 +28,7 @@ test("shows the API as connected when health returns ok", async () => {
   });
   vi.stubGlobal("fetch", fetchMock as unknown as typeof fetch);
 
-  render(<Workspace account={account} profiles={profiles} />);
+  render(<Workspace account={account} profiles={profiles} accessToken="test-token" />);
 
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Assistant");
   expect(screen.getByTestId("account-email").textContent).toBe("a@example.com");

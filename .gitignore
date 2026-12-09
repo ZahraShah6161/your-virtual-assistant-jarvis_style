@@ -12,6 +12,9 @@ __pycache__/
 .venv/
 venv/
 
+# Kokoro weights. Download with scripts/download_kokoro.py.
+api/models/
+
 .env
 .env.*
 !.env.example

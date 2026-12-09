@@ -1,4 +1,5 @@
 import { ConnectionStatus } from "./connection-status";
+import { VoiceConsole } from "./voice-console";
 
 export type Account = {
   id: string;
@@ -13,17 +14,20 @@ export type VisibleProfile = {
 export function Workspace({
   account,
   profiles,
+  accessToken,
 }: {
   account: Account | null;
   profiles: VisibleProfile[] | null;
+  accessToken: string;
 }) {
   return (
     <main className="shell">
       <header className="masthead">
         <p className="kicker">Local workspace</p>
         <h1>Assistant</h1>
-        <p className="lede">Signed-in account and the profiles this session can read.</p>
+        <p className="lede">Hold to talk, or type. The reply is spoken back.</p>
       </header>
+      <VoiceConsole accessToken={accessToken} />
       <section className="panel" aria-labelledby="account-heading">
         <h2 id="account-heading">Account</h2>
         <p className="target">

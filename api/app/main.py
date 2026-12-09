@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from app.auth import AuthUser, current_user
+from app.voice import router as voice_router
 
 VERSION = "0.1.0"
 
@@ -29,7 +30,7 @@ app = FastAPI(title="Assistant API", version=VERSION)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=cors_origins(),
-    allow_methods=["GET"],
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 
@@ -48,4 +49,5 @@ def me(user: Annotated[AuthUser, Depends(current_user)]) -> MeResponse:
     return MeResponse(id=user.id, email=user.email)
 
 
+protected.include_router(voice_router)
 app.include_router(protected)
